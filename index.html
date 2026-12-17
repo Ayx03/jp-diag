@@ -68,11 +68,20 @@
   .links a{color:#7fd1ff}
   .ghead{font-size:12px;color:#8b95a1;margin:10px 0 2px;font-weight:600}
   .ghead:first-child{margin-top:0}
+  .apkwrap{position:relative}
+  .inapp .apkwrap{display:none!important}
+  .inapp #appbar{display:flex}
+  #appbar{display:none;align-items:center;gap:8px;margin:10px 2px 0;padding:9px 12px;
+          border-radius:10px;background:#13202f;border:1px solid #1d3242;font-size:12px;color:#8fb5dd}
+  .svch{font-size:13px;color:#7fd1ff;font-weight:600;margin:16px 0 4px}
+  .faqbody .kbd{background:#232830;border:1px solid #333a44;border-radius:6px;padding:1px 5px;font-size:12px;color:#e8eaed}
 </style>
 </head>
 <body>
 <h1>日本流媒体环境检测</h1>
 <div class="sub">FOD · DMM TV · niconico · U-NEXT<br>浏览器内直接检测，结果只在本机显示 · 手机 / Pad / Windows / macOS</div>
+
+<div id="appbar"><span>📱</span><span>你在 App 内查看 · FAQ 随网页实时更新，不用重新下载 App</span></div>
 
 <div class="chips" id="svcs">
   <button class="chip on" data-svc="fod">FOD</button>
@@ -89,6 +98,482 @@
 <div class="card"><h2>地区判定（日本出口）</h2><div id="geo"><div class="row"><span class="k">检测中</span><span class="v"><span class="spin"></span></span></div></div></div>
 <div class="card"><h2>出口 IP（多源）</h2><div id="net"><div class="row"><span class="k">获取中</span><span class="v"><span class="spin"></span></span></div></div></div>
 <div class="card"><h2>设备 / 浏览器</h2><div id="dev"><div class="row"><span class="k">检测中</span><span class="v"><span class="spin"></span></span></div></div></div>
+
+<div class="card" id="faqsvc">
+  <h2>各服务常见问题 <span style="font-weight:400">（按服务分开 · 和各自的检测页同一份文案）</span></h2>
+    <h3 class="svch">FOD 常见问题</h3>
+    <details id="fod-regsteps" style="margin-top:10px">
+    <summary style="color:#7fd1ff">注册步骤（照着填，一步不落）</summary>
+    <div class="faqbody">
+      <b>1.</b> 打开注册页后<b>直接往下滑</b>，点「<b>このコースを選択</b>」进入注册流程。<br>
+      <b>2.</b> 第一个框填<b>邮箱</b> → 点「<b>認証コードを送信</b>」发验证码。<br>
+      <b>3.</b> 第二个框填邮件里的 <b>4 位数字</b>验证码。<br>
+      <b>4.</b> 第三个框设<b>密码</b>：<b>8–16 位</b>，<b>大小写字母 + 数字</b>组合。<br>
+      <span style="color:#ff8fa3">⚠️ 不支持特殊符号</span>（@ # ¥ ! 这类都不能用）。<br>
+      <b>5.</b> 第四、五个框（左右并排）是<b>出生年月</b>。
+      建议填<b>真实</b>的 —— 以后找回账号可能会用到。<br>
+      <b>6.</b> <b>性别</b>四选一：男性 / 女性 / その他（其他）/ 無回答。
+      实测选「<b>無回答</b>」没问题。<br>
+      <b>7.</b> <b>郵便番号</b>填 <span class="kbd">1000000</span> 就行
+      （页面提示里的 1378088 也可以），实测没出过问题。<br>
+      <b>8.</b>「<b>お知らせを受け取る</b>」默认勾选，<b>可以取消</b>。<br>
+      <b>9.</b> 必须勾选「<b>利用規約およびプライバシーポリシーに同意する</b>」。<br>
+      <b>10.</b> 点「<b>アカウントを作成する</b>」提交。<br><br>
+      <b>怎么算成功：</b>跳到别的页面 = 注册成功；<br>
+      <b>还停在原页面</b> = 有地方没填对（最常见：密码带了特殊符号、验证码过期、没勾同意条款）。
+    </div>
+  </details>
+    <details id="fod-faqdrm" data-dev="win mac">
+    <summary style="color:#ffd166">⚠️ 提示「您必须启用 DRM」/ 浏览器不支持受保护播放</summary>
+    <div class="faqbody">
+      这不等于设备不支持 —— 绝大多数情况是浏览器把「受保护内容（DRM）」关掉了。
+      <br><br>
+      <b>Edge / Chrome</b>：地址栏下方会出现灰色横条<br>
+      「您必须启用 DRM 才能播放此页面上的某些音频或视频」→ 点右边的「<b>启用数字版权管理 (DRM)</b>」，<br>
+      然后刷新本页。也可以进：设置 → 隐私、搜索和服务 → 内容设置 → 受保护内容 → 允许网站播放受保护内容。
+      <br><br>
+      <b>Firefox</b>：设置 → 隐私与安全 → 勾选「播放受保护内容（DRM）」。
+      <br><br>
+      改完按 <b>Ctrl + F5</b> 强制刷新，再跑一次上面的检测。<br>
+      都确认开启后仍然检测不到，才可能是系统真的缺少 Widevine / PlayReady 组件（精简版系统常见），
+      那时重装 Edge 或改用电脑版 Chrome 即可。
+    </div>
+  </details>
+    <details id="fod-update" open data-dev="android ios">
+    <summary style="color:#ff8fa3">⚠️ 打开就弹「アップデート確認」，进不去 App</summary>
+    <div class="faqbody">
+      打开 App 后只弹一个框，<b>没有「稍后」按钮</b>，点不掉：<br>
+      <span class="kbd">アップデート確認</span><br>
+      <span class="kbd">新しいバージョンのアプリが配信されています。ストアからアプリをアップデートしてください。</span><br>
+      <span class="kbd">［ ストアへ ］</span><br><br>
+      意思是：<b>有新版本了，请从应用商店更新</b>。<br>
+      这是<b>强制更新</b>，旧版已被服务端拒绝 ——
+      <b>换节点、改 DNS、重装旧版都不会有用</b>，只有更新 App 才行。<br><br>
+      <b>安卓</b>：点「ストアへ」会跳 Google Play；跳不过去就直接打开
+      <span class="kbd">play.google.com/store/apps/details?id=air.jp.co.fujitv.fodviewer</span><br>
+      <b>iPhone / iPad</b>：点「ストアへ」跳 App Store，直接更新。<br><br>
+      <b>点「ストアへ」没反应 / 打不开 Play</b>（大陆最常见）：<br>
+      直接用 <b>Chrome 打开 <span class="kbd">fod.fujitv.co.jp</span></b> 登录观看 ——
+      网页版不用安装、不会被强制更新，账号和会员都通用。<br><br>
+      更新完或改用网页后还是不行 → <b>回到本页重新检测</b>，按结果看下面条目。
+    </div>
+  </details>
+    <details id="fod-register" data-dev="all">
+    <summary style="color:#ff8fa3">⚠️ 别把「登録」当成登录（最常见）</summary>
+    <div class="faqbody">
+      <b>ログイン</b> ＝ 登录<b>已有</b>账号<br>
+      <b>新規登録 / 登録</b> ＝ <b>注册一个全新账号</b><br><br>
+      中文里「登録」看起来像"登录"，但在 FOD 里它是<b>注册入口</b>。
+      如果您或商家已经帮您注册好了账号，清除数据后请点 <b>ログイン</b>。<br>
+      点 <b>登録</b> 会走一遍全新注册流程，<b>等于开了一个新号</b>，
+      原来的会员、看过的记录都不会出现。
+    </div>
+  </details>
+    <details id="fod-emailused" data-dev="all">
+    <summary>提示「メールアドレスはすでに登録されています」（邮箱已注册）</summary>
+    <div class="faqbody">
+      在<b>注册页</b>填好邮箱、点「<b>認証コードを送信</b>」时，顶部会弹出：<br>
+      <span class="kbd">入力された内容にエラーがあります。</span><br>
+      <span class="kbd">ご確認の上、再度入力してください。</span><br>
+      <span class="kbd">入力されたメールアドレスはすでに登録されています。</span><br><br>
+      最后一句的意思是：<b>这个邮箱已经注册过了</b>，不能再注册一次。<br>
+      <b>不用再试了</b> —— 这不是您填错，是这个邮箱本来就有账号。<br><br>
+      正确做法：回到<b>登录页</b>点 <b>ログイン</b>，用同一个邮箱登录即可；
+      忘记密码就在登录页点「<b>パスワードをお忘れの方</b>」重置，<b>不要重新注册</b>。
+    </div>
+  </details>
+    <details id="fod-codeinvalid" data-dev="all">
+    <summary>提示「有効な認証コードではありません」（验证码无效）</summary>
+    <div class="faqbody">
+      意思是：<b>验证码不对</b>，让重新输入<b>4 位半角数字</b>。<br><br>
+      按顺序检查：<br>
+      <b>① 用的是不是最新那封邮件</b> —— 邮箱里常有好几封验证码，旧的就失效了，只认<b>最后收到</b>的那封；<br>
+      <b>② 有没有输成全角数字</b> —— 中文输入法打出来的「１２３４」不认，必须切成<b>半角</b>的 1234；<br>
+      <b>③ 复制时带了空格</b> —— 手动输入更稳；<br>
+      <b>④ 已经过期</b> —— 验证码有时效，超时就要点下面的
+      「<b>認証コードを再送信</b>」重新发一封，再用最新那封。<br><br>
+      重发后如果一直收不到，看下一条「QQ / 126 邮箱收不到验证码」。
+    </div>
+  </details>
+    <details id="fod-codecorrect" data-dev="all">
+    <summary>验证码是对的，却一直提示无效</summary>
+    <div class="faqbody">
+      验证码是<b>绑在账号上的</b>，不是绑在某台设备上 —— <b>谁输入都可以</b>。<br>
+      比如您把码发给代办的人，对方在自己的电脑上输入，是<b>有效</b>的。<br><br>
+      码是对的却无效，常见两种原因 —— 先排除第一种，再往下看。<br><br>
+
+      <b>原因一：这封码不是最新的</b><br>
+      · 手机上又点了一次「<b>認証コードを再送信</b>」→ 之前那封<b>立刻失效</b>；<br>
+      · 中途刷新页面、重新输入邮箱、重新发码 → 同理，只认<b>最后发出</b>的那一封；<br>
+      · 邮箱里躺着好几封 → 只有<b>最新</b>的那封能用。<br>
+      <b>处理</b>：确认手上这封是这个账号<b>最后一次</b>收到的码；
+      如果是别人帮您操作，让对方发码之后<b>不要再点「再送信」</b>，直接把最新那封发给您。<br><br>
+
+      <b>原因二：邮箱或账号被 FOD 风控了</b><br>
+      这种情况码本身<b>完全正确</b>、也确实是最新的，但怎么输都过不去；
+      严重的甚至<b>点「認証コードを送信」这一步就被拒</b>。
+      诱因通常不止一个，常见的有：<br>
+      · 短时间内<b>反复点「再送信」</b>，被判定成机器行为；<br>
+      · 同一个网络出口<b>短时间内登录过很多个账号</b>，整个出口 IP 被标记；<br>
+      · 邮箱域名信誉差（<b>QQ / 126 / 163</b> 等），发信被拦或被判异常；<br>
+      · 账号刚在<b>境外 IP</b> 上登录过，触发了二次验证。<br>
+      <b>处理</b>：<br>
+      ① 先<b>停手</b>，别连续重试 —— 越试越像异常，锁得越久；<br>
+      ② 换一个<b>干净的日本住宅出口</b>再试，别用机房 IP，也别频繁换节点；<br>
+      ③ 换 <b>Gmail / Outlook / iCloud</b> 邮箱重新注册；<br>
+      ④ 都试过还是不行，<b>联系我们人工处理</b>。<br><br>
+
+      ⚠️ 连续输错会触发<b>账号临时锁定</b>。锁定是<b>记在账号上的</b>，
+      <b>清 Cookie、换浏览器、重新登录都解除不了</b>，这时候连<b>正确的码</b>也会报错。<br>
+      已经试了好几次还是不行，<b>先停手等一段时间</b>（几十分钟到一天），再拿最新那封邮件的码试一次；
+      还不行就联系客服。
+    </div>
+  </details>
+    <details id="fod-qqmail" data-dev="all">
+    <summary>QQ / 126 邮箱收不到验证码或重置邮件</summary>
+    <div class="faqbody">
+      常见现象：<b>明明没注册过，却提示「已注册」</b>；或者点「パスワードをお忘れの方」后
+      <b>一直收不到重置邮件</b>。<br><br>
+      这类邮箱（QQ、126、163 等）对境外邮件拦截比较激进，FOD 的验证码和通知经常被吞掉，
+      而且一旦被判定过，后续都不会再收到。<br><br>
+      <b>可以这样处理：</b><br>
+      ① 先去<b>垃圾邮件</b>文件夹找一找，部分 QQ 邮箱会直接静默拦截；<br>
+      ② 改用 <b>Gmail / Outlook / iCloud</b> 等邮箱重新注册；<br>
+      ③ 还是不行就<b>联系客服</b> —— 我们可以用自有的域名邮箱
+      （<span class="kbd">@223320.xyz</span>，已配置邮件自动转发）替您注册新账号，
+      并把验证码、通知邮件自动转发到您指定的邮箱，后续您自己就能正常登录和找回密码。
+    </div>
+  </details>
+    <details id="fod-cancelmeaning" data-dev="all">
+    <summary>「解約手続きへ」和「再開手続きへ」有什么区别</summary>
+    <div class="faqbody">
+      这两个是<b>不同状态</b>下才出现的按钮，看当前显示哪个，就知道自己走到哪一步了：<br><br>
+      <b>① 显示「解約手続きへ」</b> ＝ <b>还在订阅中，还没解约</b>。<br>
+      点它才是解约入口。<br><br>
+      <b>② 显示「解約手続き済み」+「再開手続きへ」</b> ＝ <b>已经解约完成</b>。<br>
+      这里的「再開手続きへ」字面意思就是<b>重新开通会员</b>，属于正常功能，不是查看解约。
+      不想续费就<b>别点</b>；点了并走完最后一步就会重新订阅、重新扣款。<br>
+      不小心点进去了也没关系：<b>只要没点到最后的确认按钮（最終確認 / 申し込む），退出不会产生任何费用</b>。<br><br>
+      另外，<b>解约 ≠ 立刻失效</b>：只要还在「<b>利用期限：◯年◯月◯日 23:59まで</b>」之内，会员照常能用。<br><br>
+      关于扣钱：我们代开的账号由我们自己付款并已解约，<b>您这边没有绑定任何支付方式</b>，
+      不会扣您的钱；付款是微信 / 支付宝转账或平台下单一次付清，<b>没有开通自动续费、免密支付</b>，
+      会员到期自动失效，不会续订。
+    </div>
+  </details>
+    <details id="fod-aftercancel" data-dev="all">
+    <summary>「解約」之后还能用吗？是不是立刻失效</summary>
+    <div class="faqbody">
+      <b>解約 ＝ 取消自动续费</b>，不是立刻停会员。<br>
+      已经付过的会员，<b>在有效期内一切照旧</b>。<br><br>
+      看「登録情報の確認・変更」页里的
+      <b>利用期限：◯年◯月◯日 23:59まで</b>，在那天之前：<br>
+      · 全片库正常观看<br>
+      · <b>下载到本地、离线观看</b> 正常（不会因为解约就不能下）<br>
+      · 画质选择、收藏等权益 正常<br><br>
+      到期后自动失效，<b>不会续订、不会再扣款</b>。<br><br>
+      到期还想继续看？<b>直接找我续费就行</b>
+      （<a href="#shop" style="color:var(--blue);font-weight:600;text-decoration:underline">点这里续费 →</a>），
+      续费后权益立即恢复。<br>
+      注意：已下载的影片在会员到期后可能无法播放，续费后即可恢复，这是正常的。
+    </div>
+  </details>
+    <details id="fod-course" data-dev="all">
+    <summary>弹出「この作品はFODプレミアム各コースでご視聴いただけます」</summary>
+    <div class="faqbody">
+      这是<b>付费墙</b>，意思是：这个作品（或这一集）需要 <b>FOD プレミアム</b> 会员才能看。<br><br>
+      ✅ <b>不是网络问题，也不是登录失败</b> —— 能看到这个提示，
+      恰恰说明<b>账号登录正常、网络和地区判定也正常</b>。<br><br>
+      · 免费集（通常是<b>第 1 集</b>）不需要会员，可以直接播放；<br>
+      · 第 2 集起、或者整部作品，多数需要会员；<br>
+      · 开通会员后重新进这一页，提示会消失，直接能播。<br><br>
+      ⚠️ 下面那个「<b>FODプレミアム登録に進む</b>」是<b>去开通 / 绑卡</b>的入口。
+      如果您是<b>通过我们代开的会员</b>，<b>不要点它</b>，直接联系客服处理，
+      避免重复扣费或多开一个号。
+    </div>
+  </details>
+    <details id="fod-err300" data-dev="all">
+    <summary>跳到「エラー」页 / 提示不在日本国内（err=300）</summary>
+    <div class="faqbody">
+      这是<b>地区判定没过</b>（页面地址一般是 <span class="kbd">/error?err=300</span>）。<br><br>
+      <b>处理顺序：</b><br>
+      ① 确认代理已开启、选中<b>日本</b>节点；<br>
+      ② 重新跑一次上面的检测，确认「地区判定」是 <b>日本 · 可正常使用</b>；<br>
+      ③ <b>清除 FOD 网站的数据</b>（电脑版 Edge 的操作见下面那条）；<br>
+      ④ <b>手动回到首页</b> —— ⚠️ <b>300 页面清完数据再刷新不会自动跳回首页</b>，
+      要手动访问 <span class="kbd">fod.fujitv.co.jp</span> 或点页面上的「<b>TOP</b>」按钮。<br><br>
+      💡 <b>建议 300 一出现就先清一次数据</b>：否则它可能把"在日本以外访问过"的状态写进 Cookie，
+      之后即使节点切好了，也还是一直往 300 跳。
+    </div>
+  </details>
+    <details id="fod-cleardata" data-dev="android ios">
+    <summary>清除数据在哪？清完要重新登录吗</summary>
+    <div class="faqbody">
+      安卓：设置 → 应用 → 管理应用 → 搜「FOD」→ 存储 → <b>清除数据</b><br>
+      苹果：设置 → 通用 → iPhone 储存空间 → FOD → <b>删除 App</b>（或卸载后重装）<br><br>
+      清完需要重新登录，这时点 <b>ログイン</b>，<b>不要点登録</b>。
+    </div>
+  </details>
+    <details id="fod-clearweb" data-dev="win">
+    <summary>电脑版 Edge 怎么清除 FOD 网站数据（Windows / macOS 通用）</summary>
+    <div class="faqbody">
+      ① 打开 FOD 页面（<span class="kbd">fod.fujitv.co.jp</span>），点地址栏<b>最左边的锁图标</b> 🔒<br>
+      ② 在弹出的面板里点「<b>站点设置</b>」（会跳到「隐私、搜索和服务 / 站点权限」页）<br>
+      ③ 在「<b>使用情况</b>」那一行，点右边的「<b>删除数据</b>」（垃圾桶图标）<br>
+      ④ 弹窗「<b>删除网站数据?</b>」→ 再点一次「<b>删除数据</b>」<br><br>
+      <span style="color:#8b95a1;font-size:12px">
+      「使用情况」里如果有数字（比如「12 Cookie」），说明还有数据没清；
+      显示「没有使用情况数据 / 0 Cookie」就是清干净了。</span><br><br>
+      完成后<b>手动访问首页</b>刷新即可。
+      ⚠️ 如果停在 300 错误页，清完数据<b>不会自动跳回首页</b>，
+      要点页面上的「<b>TOP</b>」或直接输 <span class="kbd">fod.fujitv.co.jp</span>。<br><br>
+      <span style="color:#8b95a1;font-size:12px">清 Cookie 的作用：让 FOD 重新判断您的地区。
+      如果之前用别的网络（比如直连）打开过、被记成海外，不清就一直跳 300。</span>
+    </div>
+  </details>
+    <details id="fod-ipfail" data-dev="all">
+    <summary>为什么有的 IP 源失败，或者显示的是国内地址</summary>
+    <div class="faqbody">
+      <b>① 显示「未取到 / 超时」</b><br>
+      这些 IP 查询接口有频率限制，偶尔失败很正常。页面同时查 5 个来源，
+      <b>只要有一个拿到结果就够用</b>，不影响判断。<br><br>
+      <b>② 显示的是国内地址 / 和别的源不一致</b><br>
+      这也是<b>正常</b>的。代理的分流规则通常让<b>国内应用走直连</b>
+      （避免国内 App 被风控、或者访问变慢），而 IP 查询接口很多是国内服务，
+      于是它们看到的就是您<b>本机的国内出口</b>，而不是节点的日本出口。<br><br>
+      <b>怎么判断到底行不行：</b>只看这两项 ——<br>
+      · 「<b>FOD 地区判定</b>」是不是 <b>日本 · 可正常使用</b><br>
+      · 「<b>FOD 域名连通性</b>」是不是全通<br><br>
+      两项都正常、FOD 能登录能看，就<b>不用管</b>那些显示国内地址的来源。
+      反过来，如果地区判定不是日本，才需要调整节点或分流规则。
+    </div>
+  </details>
+    <details id="fod-logout" data-dev="all">
+    <summary>App 里怎么退出账号（换号必看）</summary>
+    <div class="faqbody">
+      点 App 右下角「<b>マイページ</b>」，<b>默认就停在最上面</b>，「<b>会員情報</b>」在首屏就能看到，它下面依次是：<br>
+      ① 登録コース（当前套餐，会显示有没有在用）<br>
+      ② 登録情報の確認・FODプレミアム登録<br>
+      ③ アカウント設定<br>
+      ④ ユーザー設定<br>
+      ⑤ <b>ログアウト ← 就是它</b><br><br>
+      <b>不用点进去、也不用滑动</b>，在首屏直接点第 ⑤ 项就是退出登录。<br><br>
+      ⚠️ 如果您看到的是一屏「アプリ設定 / 動画視聴設定 / ダウンロード設定」，
+      说明是<b>不小心往下滑了</b> —— 继续往下只有「関連サービス」「その他」，<b>永远找不到 ログアウト</b>；
+      <b>滑回最上面</b>就能看到「会員情報」和它下面的 ログアウト。<br><br>
+      <b>换账号前一定要先退出</b>，否则 App 会一直停在旧账号上，看起来像是登录不了。
+      退出后再重新登录，用新的邮箱和密码即可。
+    </div>
+  </details>
+    <details id="fod-search" data-dev="all">
+    <summary>搜不到「杀旅」——中文搜不到，要用日文原名</summary>
+    <div class="faqbody">
+      FOD 的搜索框只认<b>日文原名</b>，用中文「杀旅」是搜不出来的。<br>
+      正确名称：<b class="jpname">あなたを殺す旅</b>
+      <div><button class="copybtn" data-copy="あなたを殺す旅">复制日文名</button></div>
+      复制后粘到 App 顶部搜索框即可。<br>
+      也可以直接在<b>首页</b>往下翻，它排在比较靠前的位置（国内ドラマ 分类里也有）。
+    </div>
+  </details>
+    <details id="fod-wechat" data-dev="all">
+    <summary>在微信里打开，检测结果是「中国」</summary>
+    <div class="faqbody">
+      微信内置浏览器经常绕开代理（不走您的节点），所以 IP 显示中国是正常的。<br>
+      点右上角「···」→「在浏览器打开」后重新检测。
+    </div>
+  </details>
+    <details id="fod-redirect" data-dev="android">
+    <summary>安卓浏览器一打开就跳到 FOD App</summary>
+    <div class="faqbody">
+      浏览器菜单里开启「<b>桌面版网站 / PC 版网站</b>」，一般就能在网页里直接播放；
+      仍被跳转的话就改用 App。
+    </div>
+  </details>
+    <details id="fod-ios" data-dev="ios">
+    <summary>iPhone / iPad 装不上或打不开</summary>
+    <div class="faqbody">
+      FOD App 要求 <b>iOS 15.0+</b>（iPhone 6 最高 iOS 12，无法使用）。<br>
+      App 只在<b>日本区 App Store</b> 上架，中国区账号搜不到，需要日区 Apple ID。
+    </div>
+  </details>
+    <details id="fod-playstore" data-dev="android">
+    <summary>安卓在 Google Play 下不了 / 提示所在地区不可用</summary>
+    <div class="faqbody">
+      FOD App 只在<b>日本区 Google Play</b> 上架，需要日区 Google 账号；更新也一样。
+    </div>
+  </details>
+    <details id="fod-huawei" data-dev="android">
+    <summary>华为 / 荣耀（国内版）/ 华为智选 手机看不了</summary>
+    <div class="faqbody">
+      这类设备没有 <b>Google 服务框架（GMS）</b>，系统里缺少 <b>Widevine</b> 版权模块。<br><br>
+      ⚠️ <b>装 Chrome 也解决不了</b> —— 安卓上的 Chrome <b>不自己带</b> Widevine，
+      它调用的是<b>系统</b>里的版权模块；系统没有，换任何浏览器都一样。<br><br>
+      <b>先按顺序排除，别急着换设备：</b><br>
+      ① 用<b>官方 Chrome</b> 打开本页复测（Firefox 可能关了 DRM：about:config 里
+      <span class="kbd">media.eme.enabled</span> 设为 true）；<br>
+      ② <b>下载下方 App 试一次</b> —— App 走系统播放器，不受浏览器设置影响；<br>
+      ③ 两个都报错 / 黑屏，才是设备真的没有 Widevine 模块。<br><br>
+      <b>确定是设备问题后</b>：换其他品牌的安卓手机（小米 / OPPO / vivo / 三星等）、iPhone / iPad，
+      或者在<b>电脑</b>上用 Chrome / Edge 观看（Windows 系统自带 Widevine）。
+    </div>
+  </details>
+    <details id="fod-gms" data-dev="android">
+    <summary>手机支持 GMS，但没登录 Google 账号，会影响吗</summary>
+    <div class="faqbody">
+      <b>不影响 Widevine 本身。</b>Widevine 是系统里的版权模块，
+      不需要登录 Google 账号、也不需要 Play 商店能用。<br><br>
+      所以本页显示 <b>「Widevine 不支持」</b>，基本就是系统里<b>真的没有这个模块</b>，
+      不是账号没登录、也不是没开 GMS 开关。<br><br>
+      <b>唯一和 Google 相关的情况</b>：Widevine 首次使用需要向 Google 完成一次授权注册
+      （provisioning）。如果代理规则把 Google 域名全绕过了，可能出现"检测得到但播放失败"。<br>
+      这时把 <span class="kbd">play.googleapis.com</span> 放行（能连通就行），再播一次，
+      一般会自动完成注册。
+    </div>
+  </details>
+    <details id="fod-playerror" data-dev="all">
+    <summary>检测都正常，但 App 里播放还是报错</summary>
+    <div class="faqbody">
+      本页测的是<b>域名和地区</b>，App 播放还多依赖两个东西：<br>
+      <b>① DRM 授权服务器</b>（<span class="kbd">cenc.webstream.ne.jp</span>）——
+      它不通就一定会播放失败，和地区、会员都无关；<br>
+      <b>② App 自己的接口</b>（作品详情、推荐）。<br><br>
+      上面「FOD 域名连通性」里现在包含这两项，<b>看它们是不是「不通」</b>。<br><br>
+      💡 <b>怎么判断 IP 有没有被 FOD 封</b>：被封的表现是<b>连 FOD 网页都打不开</b> ——
+      本页会出现<b>域名成片不通</b>。所以本页全部「通」= <b>IP 没被封</b>，
+      剩下的大多是偶发失败或 App 没走代理。<br><br>
+      如果是通的还报错，按顺序试：<br>
+      · 确认 App <b>真的走了代理</b>（有的系统有「分应用代理」，App 可能被排除在外）；<br>
+      · 换一个节点重试（节点对单个域名握手不稳很常见）；<br>
+      · 杀掉 App 重开，别在报错后立刻反复点；<br>
+      · 「通信に失敗しました」这类提示多是<b>接口偶发失败</b>，隔几分钟重试往往就好。<br><br>
+      <span style="color:#8b95a1;font-size:12px">注意：本页在浏览器里测，App 走的是系统代理，
+      两者可能不一致 —— 浏览器通、App 不通，多半是分应用代理或 DNS 的问题。</span>
+    </div>
+  </details>
+    <details id="fod-blackshot" data-dev="all">
+    <summary>截图 / 录屏出来是黑屏</summary>
+    <div class="faqbody">
+      这是 <b>DRM 版权保护</b>，<b>正常现象</b>，不是设备坏了、也不是没装好。<br><br>
+      播放时画面走的是系统的受保护通道，会主动阻止截屏和录屏 ——
+      <b>截图全黑、录屏全黑、投屏/采集卡黑屏，都是同一套机制</b>，
+      和您的手机型号、系统版本无关。<br><br>
+      真想留画面只能用<b>另一个设备拍屏幕</b>（手机拍平板那种）。
+      需要向客服说明问题时，拍屏幕或描述画面即可。
+    </div>
+  </details>
+    <details id="fod-quality" data-dev="all">
+    <summary>能播，但画质差 / 黑屏 / 卡顿</summary>
+    <div class="faqbody">
+      <b>① 先手动调画质</b>（最常见）：播放页点右上角<b>齿轮 ⚙</b> 图标 →「<b>画質</b>」→
+      手动选 <b>高画質</b>。<br>
+      默认常常是自动，网络判断差就一直给低码率，手动切一次往往立刻变清楚。<br><br>
+      <b>② 先说清楚上限</b>：FOD 最高只到 1080p（多数片源 720p），<b>没有 4K</b>，
+      所以不可能像 Netflix 那样锐。<br><br>
+      <b>③ 还不行再看这两个</b>：<br>
+      黑屏 / 只能标清，多见于<b>外接显示器</b>的 HDCP 限制，<b>用设备内屏</b>一般正常；<br>
+      安卓若 Widevine 只有 L3（多为套壳浏览器），请用官方 Chrome 或直接用 App。
+    </div>
+  </details>
+    <details style="margin-top:8px" id="fod-1">' +
+      '<summary style="cursor:pointer;font-size:12px;color:#8a94a0">' +
+      'Widevine 等级（Edge 播放 FOD 用不到，点开查看）</summary>' +
+      '<div style="margin-top:6px">' + wv + '</div></details>
+    <h3 class="svch">DMM TV 常见问题</h3>
+    <details id="dmm-1"><summary>提示「お住まいの地域からはご利用になれません」（地区限制）</summary><div class="ans">这是 DMM 判定当前 IP 不在日本。官方对这个判定很严格，只要出口不是日本就直接拦 —— 换账号、清缓存、重装 App 都没用。
+
+处理顺序：
+① 确认代理是日本节点（看上面「出口」那一栏是不是 Japan）；
+② 换一个日本节点再测 —— 同一个机场不同 IP 的结果可能不一样；
+③ 还是不行就是节点 IP 段被 DMM 标记了，换一家。
+
+⚠️ DMM 不是「部分地区可看」，而是整体只对日本开放。上面这个页面按出口 IP 判断，和 DMM 的真实判定可能有出入 —— 要拿到确定答案请用下面的 App，它直接调 DMM 官方的判定接口。</div></details>
+    <details id="dmm-1-2"><summary>没有 Google 服务 / 装不了 Play 商店，能看吗</summary><div class="ans">能看。
+DMM TV 的播放靠系统自带的 Widevine 版权模块，和 Google Play 服务是两件事 —— 没有 Play 服务也能播放视频、看已开通的会员内容。
+
+但「自己订阅」不行：App 内的订阅走 Google Play 内购，没有 Play 服务就没有付款入口。需要开通会员，把账号发给我们代开即可。</div></details>
+    <details id="dmm-1-3"><summary>DMM TV 和 DMMプレミアム 是什么关系</summary><div class="ans">DMM TV 是现在的服务名，DMMプレミアム 是会员本身的名字。
+开通「DMMプレミアム」之后，DMM TV 里的对象作品就能随便看。
+
+在 App 里点订阅时看到的「DMMプレミアム会員登録」，指的就是开通会员。</div></details>
+    <details id="dmm-1-4"><summary>视频黑屏 / 只有声音没画面</summary><div class="ans">先分清是「截图时黑」还是「正片黑」。
+
+截图、录屏、投屏、采集卡黑屏 —— 这是 DRM 版权保护在正常工作，和截图黑同理，不是设备坏了。
+
+如果正片本体黑屏（不是截图时黑），才说明 DRM 有问题：
+① 先看本页「DRM」那一栏是不是「支持」；
+② 非 Chrome 浏览器（微信、QQ、UC、夸克等）经常拿不到 Widevine，换官方 Chrome 或直接用 App；
+③ 都不行就是设备真的没有 Widevine 模块，只能换设备或用电脑看。</div></details>
+    <details id="dmm-1-5"><summary>能播，但画质差 / 卡顿</summary><div class="ans">① 先手动选画质，不要用「自动」——自动经常按网络状况往下压。
+② 换一个日本节点：DMM 的视频 CDN 对节点质量很敏感。
+③ 播放时别同时挂着下载或其他大流量任务。
+④ 画质上限取决于会员状态和片源，不是所有内容都有高清。</div></details>
+    <details id="dmm-1-6"><summary>打开就弹更新 / 提示版本过旧</summary><div class="ans">DMM TV 会强制更新旧版本。换节点、改 DNS、重装旧版都没用，只有更新 App 才行。
+
+跳不过去 Google Play 的时候，直接用 Chrome 打开 tv.dmm.com 观看 —— 网页版不用安装、不会被强制更新，账号和会员都通用。</div></details>
+    <details id="dmm-1-7"><summary>在微信里打开，检测结果不对</summary><div class="ans">微信内置浏览器经常绕开代理（不走您的节点），所以 IP 显示国内是正常的。
+点右上角「···」→「在浏览器打开」后重新检测。</div></details>
+    <details id="dmm-1-8"><summary>为什么网页能打开，App 却不行</summary><div class="ans">网页端（tv.dmm.com）主要看 CDN 和静态资源，容错高；
+App 会调 api.tv.dmm.com 做地区判定和内容接口，一步不过就直接报错。
+
+所以「网页能打开」不代表「App 能用」，以 App 的检测结果为准。</div></details>
+    <details id="dmm-1-9"><summary>华为 / 荣耀（国内版）/ 华为智选 手机看不了</summary><div class="ans">这类设备没有 Google 服务框架（GMS），部分机型系统里还缺少 Widevine 版权模块。
+⚠️ 装 Chrome 也解决不了 —— 安卓上的 Chrome 不自己带 Widevine，它调用的是系统里的版权模块。
+
+先按顺序排除：① 用官方 Chrome 打开本页复测；② 下载下方 App 试一次；③ 两个都报错才是设备真的没有 Widevine。
+确定是设备问题后：换其他品牌的安卓手机、iPhone / iPad，或者用电脑 Chrome / Edge 观看。</div></details>
+    <details id="dmm-1-10"><summary>iPad / iPhone 上播放弹「エラーが発生しました」</summary><div class="ans">iOS 版的这条弹窗是通用错误，它不告诉你具体原因（安卓版会区分「地区限制」「设备不支持」「未購買」等，iOS 版没这么细）。所以不能从这句话直接判断。
+
+按顺序排查，三步就能定位：
+
+① 在 iPad 的 Safari 里打开本页，看「出口」那一栏是不是 Japan。
+　如果不是 Japan —— VPN 没生效，或者不是日本节点。这是最常见的原因。
+
+② 在 Safari 里直接打开 tv.dmm.com 播同一个作品。
+　能播 → 问题在 App（缓存或版本），删掉 App 重装再试；
+　不能播 → 问题在账号或节点。
+
+③ 换一个日本节点再试。同一个机场不同 IP 的结果可能不一样。
+
+⚠️ 注意：iPad 上的 DNS 缓存和 App 缓存都会「记住」之前的错误状态。
+换完节点后，先把 DMM TV 从后台彻底划掉再重开，必要时重启一次 iPad。</div></details>
+    <details id="dmm-1-11"><summary>代开需要提供什么？安全吗</summary><div class="ans">只需要提供 DMM 的账号和密码，我们登录后完成订阅。
+不需要你提供 Google 账号、不需要信用卡、不需要手机验证码。
+
+开完之后你在自己的设备上直接登录就能看到会员权益，订阅期内在任何设备上都有效。
+⚠️ 全程不会向你索要支付信息，也不会让你在 App 里点任何「登録 / 購入」按钮。</div></details>
+    <h3 class="svch">niconico 常见问题</h3>
+    <details id="nico-1"><summary>没有 Google 服务 / 装不了 Play 商店，能看吗？</summary><div class="ans">能看。
+niconico 的播放靠系统自带的 Widevine 版权模块，和 Google Play 服务是两回事 —— 没有 Play 服务也能播放视频。
+
+但「自己订阅会员」不行：App 内的订阅走 Google Play 内购，没有 Play 服务就没法付款。
+
+需要开通会员，把账号发给我们代开即可，不影响你观看。</div></details>
+    <details id="nico-1-2"><summary>为什么会员页打不开（403）？</summary><div class="ans">premium.nicovideo.jp 的部分路径对机房 IP 有访问控制，会直接返回 403。
+这不影响你观看，也不影响代开 —— 代开是在我们这边完成的。
+
+如果你自己打开会员页出现 403，换一个日本节点再试，或者直接用网页版首页登录。</div></details>
+    <details id="nico-1-3"><summary>视频黑屏 / 只有声音没画面</summary><div class="ans">这是 DRM 版权保护在正常工作。
+niconico 的受保护内容会走系统安全通道，截图、录屏、投屏、采集卡都会黑屏 —— 这是设计如此，不是设备坏了。
+
+如果正片本体黑屏（不是截图时黑），才说明 DRM 有问题：
+① 先看本页「DRM」那一栏是不是「支持」；
+② 非 Chrome 浏览器（微信、QQ、UC、夸克等）经常拿不到 Widevine，换官方 Chrome 或直接用 App；
+③ 都不行就是设备真的没有 Widevine 模块，这种只能换设备或用电脑看。</div></details>
+    <details id="nico-1-4"><summary>能播，但画质差 / 卡顿</summary><div class="ans">① 先在播放页手动选画质，不要用「自动」——自动经常按网络状况往下压。
+② 换一个日本节点：niconico 的视频 CDN 对节点质量很敏感，同一个机场不同 IP 差别很大。
+③ 不要在播放时同时挂着下载或其他大流量任务。</div></details>
+    <details id="nico-1-5"><summary>本页显示都正常，但 App 还是打不开</summary><div class="ans">先区分是「网络」还是「App」的问题：
+· 用 Chrome 打开 www.nicovideo.jp，能正常刷出内容 → 网络没问题，是 App 的问题；
+· Chrome 也打不开 → 节点问题，换节点。
+
+App 的问题通常是：
+· App 版本太旧被强制更新（去 Google Play 或官网更新）；
+· App 缓存损坏 —— 到系统设置里清除 niconico 的缓存和数据后重新登录；
+· 分应用代理把它排除在外了（有的代理 App 可以按应用设置）。</div></details>
+    <details id="nico-1-6"><summary>代开安全吗？需要提供什么？</summary><div class="ans">只需要提供 niconico 账号和密码，我们登录后在网页端完成订阅。
+不需要你提供 Google 账号、不需要信用卡、不需要手机验证码。
+
+开完之后你在自己的设备上直接登录就能看到会员权益，订阅期内在任何设备上都有效。</div></details>
+</div>
 
 <div class="card" id="shop" style="margin-top:18px">
   <h2>需要开通 / 续费 日本流媒体会员？</h2>
@@ -233,7 +718,7 @@ const SVC_ORDER = ['fod', 'dmm', 'nico', 'unext'];
 const activeSvc = {fod: true, dmm: true, nico: true, unext: true};
 
 /* ---------------- 状态 ---------------- */
-const R = {ip: null, cc: null, ipList: null, drm: null, hosts: {}, total: 0, done: 0};
+const R = {ip: null, cc: null, ipList: null, drm: null, hosts: {}, total: 0, done: 0, fodGeo: null, fodGeoErr: 0};
 
 /* ---------------- 工具 ---------------- */
 function withTimeout(fn, ms) {
@@ -347,15 +832,37 @@ function checkNet() {
 
 /* ---------------- 地区判定 ---------------- */
 function renderGeo() {
-  if (R.ip === null) { $('geo').innerHTML = row('地区判定', '<span class="spin"></span>'); return; }
-  if (!R.ip) {
-    $('geo').innerHTML = row('地区判定', '<span class="bad">没拿到出口 IP，无法判定</span>');
+  let out = '';
+  if (R.ip === null) {
+    $('geo').innerHTML = row('出口国家', '<span class="spin"></span>') + row('FOD 官方判定', '<span class="spin"></span>');
     return;
   }
-  const ok = R.cc === 'JP';
-  $('geo').innerHTML =
-    row('是否日本出口', ok ? '<span class="ok">是（JP）</span>' : '<span class="bad">否（' + esc(R.cc || '未知') + '）</span>') +
-    row('说明', '<span class="dimc">FOD / DMM TV / niconico / U-NEXT 都要求日本出口</span>');
+  if (!R.ip) {
+    out += row('出口国家', '<span class="bad">没拿到出口 IP，无法判定</span>');
+  } else {
+    const ok = R.cc === 'JP';
+    out += row('出口国家', ok ? '<span class="ok">是（JP）</span>' : '<span class="bad">否（' + esc(R.cc || '未知') + '）</span>');
+  }
+  // FOD 官方地区判定
+  if (R.fodGeo === null) {
+    out += R.fodGeoErr ? row('FOD 官方判定', '<span class="warn">连不上 geo.fod.j-stream.jp</span>')
+                       : row('FOD 官方判定', '<span class="spin"></span>');
+  } else if (R.fodGeo === false) {
+    out += row('FOD 官方判定', '<span class="bad">日本以外（会被限制）</span>');
+  } else {
+    out += row('FOD 官方判定', '<span class="ok">日本（可正常使用）</span>');
+  }
+  out += row('DMM TV 官方判定', '<span class="dimc">官方 isForeignAccess 接口不支持跨域，请用下方 App 复测</span>');
+  out += row('niconico / U-NEXT', '<span class="dimc">没有官方地区接口，按出口国家判定</span>');
+  $('geo').innerHTML = out;
+}
+
+/* ---------------- FOD 官方地区判定 ---------------- */
+function checkFodGeo() {
+  fetch('https://geo.fod.j-stream.jp/api/check?t=' + Date.now(), {cache: 'no-store'})
+    .then(r => r.json())
+    .then(j => { R.fodGeo = String(j.result) === 'true'; renderGeo(); updateVerdict(); })
+    .catch(() => { R.fodGeoErr = 1; renderGeo(); });
 }
 
 /* ---------------- 域名连通性 ---------------- */
@@ -492,6 +999,12 @@ function updateVerdict() {
       deadBySvc.join('\n') + '\n\n典型原因：节点能连其他网站，但对这些域名握手被丢。换一个日本节点再测。');
     return;
   }
+  if (activeSvc.fod && R.fodGeo === false) {
+    setV('#f85149', 'FOD 官方判定：当前出口不被允许',
+      'geo.fod.j-stream.jp/api/check 返回 false —— FOD 官方把当前 IP 判为境外。\n' +
+      '换一个日本节点再测（同一家机场通常只有部分 IP 可用）。');
+    return;
+  }
   const wv = webviewCheck();
   if (R.drm && !R.drm.ok && !IS_IOS) {
     if (!IS_CHROME) {
@@ -538,7 +1051,9 @@ function buildReport() {
   (R.ipList || []).forEach(x => L.push('  ' + x.src + ': ' + x.ip + ' ' + (x.cc || '') + ' ' + (x.city || '') + ' ' + (x.isp || '')));
   L.push('  汇总: ' + (R.cc || '?') + '（' + (R.ip ? '已取得' : '未取得') + '）');
   L.push('');
-  L.push('[地区判定] ' + (R.cc === 'JP' ? '日本出口' : ('非日本出口: ' + (R.cc || '未知'))));
+  L.push('[地区判定] ' + (R.cc === 'JP' ? '日本出口' : ('非日本出口: ' + (R.cc || '未知'))) +
+    ' · FOD 官方判定: ' + (R.fodGeo === null ? '(未获取)' : (R.fodGeo ? 'true(日本)' : 'false(境外)')));
+  L.push('  DMM TV 官方 isForeignAccess 仅 App 可测；niconico / U-NEXT 无官方地区接口');
   L.push('');
   L.push('[DRM] ' + (R.drm ? (R.drm.ok ? '支持 · ' + R.drm.level : '不支持/未检出') : '未完成') + (IS_CHROME ? '' : '（非官方 Chrome，仅供参考）'));
   L.push('');
@@ -588,8 +1103,28 @@ document.querySelectorAll('#svcs .chip').forEach(b => {
   };
 });
 
+/* ---------------- App 内 / 深链 ---------------- */
+(function () {
+  const q = /[?&]inapp=1/.test(location.search);
+  if (q) document.body.classList.add('inapp');
+  const m = location.search.match(/[?&]q=([^&#]+)/);
+  if (m) {
+    const key = decodeURIComponent(m[1]);
+    setTimeout(() => {
+      const el = document.getElementById(key) || document.getElementById('fod-' + key) ||
+                 document.getElementById('dmm-' + key) || document.getElementById('nico-' + key) ||
+                 document.getElementById('svcfaq');
+      if (el) {
+        if (el.tagName === 'DETAILS') el.open = true;
+        el.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }
+    }, 400);
+  }
+})();
+
 /* ---------------- 启动 ---------------- */
 checkDev();
+checkFodGeo();
 checkHosts();
 checkDRM();
 checkNet();
