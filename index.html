@@ -607,7 +607,7 @@ App 的问题通常是：
     <a id="apk" class="btnw" href="./jp-diag.apk" download>下载检测 App（Android · 约 40 KB）</a>
   </div>
   <div class="note">App 能测网页测不到的东西：系统 Widevine 等级、Play 服务、官方 App 是否安装、内购是否可用。<br>
-    只申请「联网」这一项权限；检测结果只在本机显示，不上传任何服务器。</div>
+    只申请「联网」这一项权限；检测结果只在本机显示，不上传任何服务器；网页端每次检测完会匿名上报一条结论统计（站点 + 结论，不含账号/邮箱，不用 Cookie）。</div>
 </div>
 
 <div class="card" id="faq">
@@ -973,6 +973,13 @@ function updateVerdict() {
   const dot = $('vdot'), t = $('vtitle'), b = $('vbody');
   const setV = (color, title, body) => {
     dot.style.background = color; t.textContent = title; t.style.color = color; b.textContent = body;
+    try{
+      if (color !== '#8b98a5' && !window.__dsSent && R.ip !== null && R.drm !== null &&
+          R.done === R.total && (R.fodGeo !== null || R.fodGeoErr) && !/[?&]inapp=1/.test(location.search) && window.diagStat) {
+        window.__dsSent = 1;
+        window.diagStat(color === '#3fb950' ? 'ok' : (color === '#f85149' ? 'bad' : 'warn'), title);
+      }
+    }catch(e){}
   };
   const list = activeList();
   if (!list.length) { setV('#8b98a5', '未选择服务', '点上面的服务名可以切换要检测的项目。'); return; }
@@ -1150,6 +1157,25 @@ checkNet();
 fetch("version.json?t=" + Date.now()).then(r => r.json()).then(v => {
   if (v && v.url) { const a = document.getElementById("apk"); if (a) a.href = v.url; }
 }).catch(() => {});
+</script>
+<script>
+/* ---- 匿名检测结论统计：上报「站点 + 结论 + 结论标题 + 本机随机 uid」，不含账号/邮箱，不用 Cookie ---- */
+(function(){
+  try{
+    var uid = localStorage.getItem('diag_uid');
+    if(!uid){ uid = Math.random().toString(36).slice(2,10) + Date.now().toString(36); localStorage.setItem('diag_uid', uid); }
+    window.diagStat = function(v, t){
+      try{
+        fetch('https://121.40.67.92/stat/collect', {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({ s:'jp', v: v, t: String(t || '').slice(0, 60), u: uid }),
+          keepalive: true
+        }).catch(function(){});
+      }catch(e){}
+    };
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
